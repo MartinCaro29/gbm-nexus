@@ -1,0 +1,100 @@
+* { box-sizing: border-box }
+[hidden], :empty:is(p) { display: none !important }
+:root { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #1c2136; background: #f6f7fb; --accent: #6246d8; --line: #e0e3ed; --muted: #606980 }
+body, h1, h2, h3, p { margin: 0 }
+.wrap { width: min(1160px, 91%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.top, nav, a, button, .intro, .actions, .filters, .search, .meta, .type, .viewer-head, #viewer h2, .toggle { display: flex; align-items: center }
+.top { height: 74px; gap: 7% }
+a, button { text-decoration: none; color: inherit; gap: 8px }
+button, input { font: inherit }
+button, nav a, .lab-link { font-size: 14px; font-weight: 600; cursor: pointer }
+button { border: 1px solid var(--line); background: white; padding: 10px 16px; border-radius: 9px }
+button:hover, nav a:hover, article a:hover { color: var(--accent) }
+button:disabled { opacity: .6; cursor: progress }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none }
+.brand { font-weight: 750; font-size: 23px; letter-spacing: -.9px; gap: 5px }
+.brand span, .brand svg { color: var(--accent) }
+.brand svg { width: 36px; height: 36px; margin-right: 5px; stroke-width: 3 }
+nav { gap: 32px; height: 100%; color: var(--muted) }
+nav a { height: 100%; border-bottom: 3px solid transparent; padding-top: 3px }
+nav [aria-current] { color: var(--accent); border-color: var(--accent) }
+#count { padding: 1px 7px; border-radius: 6px; background: #efeff6; font-size: 12px }
+.local { margin-left: auto; color: var(--muted); font-size: 13px }
+.local:before { content: ""; display: inline-block; background: #23a47a; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; box-shadow: 0 0 0 4px #ebf8f3 }
+.intro, .filters, .viewer-head { justify-content: space-between }
+.intro { margin: 37px 0 28px; gap: 15px }
+.actions { gap: 10px }
+h1 { font-size: clamp(30px, 3vw, 38px); letter-spacing: -1.4px; line-height: 1.25; font-weight: 680 }
+.intro p { color: var(--muted); margin-top: 6px }
+.primary { background: var(--accent); color: white; border-color: transparent; box-shadow: 0 3px 6px #452db21c }
+.primary:hover { background: #5235bd; color: white }
+#workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr); gap: 30px; align-items: start }
+.search, article, #viewer, #lesson { background: white; border: 1px solid var(--line); box-shadow: 0 2px 4px #17113304; border-radius: 14px }
+.search { padding: 0 16px; gap: 11px; color: #71798e; border-radius: 10px }
+.search:focus-within { border-color: var(--accent) }
+#query { padding: 14px 0; font-size: 15px; outline: none; border: none; width: 100%; color: #1c2136 }
+.filters { margin: 16px 0; font-size: 13px; color: var(--muted) }
+#types { display: flex; gap: 4px }
+#types button { background: transparent; padding: 6px 16px; border: 0 }
+#types [aria-pressed=true] { color: #5535c4; background: #e8e4ff }
+#status, #records { color: var(--muted); font-size: 14px }
+#status { margin-bottom: 14px }
+article { padding: 15px 22px 19px; margin-bottom: 14px; overflow-wrap: anywhere }
+.meta { gap: 14px; font-size: 12px }
+.type { gap: 6px; font-weight: 600; padding: 4px 9px; border-radius: 6px }
+.type svg { width: 15px; height: 15px }
+.Paper { background: #f0edff; color: #6143c7 }
+.Trial { background: #e0f6f3; color: #0a7167 }
+.save { border: none; margin-left: auto; padding: 8px; margin-right: -7px }
+.save svg { width: 20px; height: 20px }
+.save[aria-pressed=true] svg { fill: var(--accent); color: var(--accent) }
+h2 { color: #191e33; font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.35px }
+article h2 { margin: 8px 0 }
+article a { display: inline }
+article a svg { vertical-align: middle; color: #7a8297; margin-left: 6px; width: 16px; height: 16px }
+.source { font-size: 12px; color: #6c7589; margin-top: 14px; font-weight: 500 }
+#viewer { overflow: hidden; position: sticky; top: 22px }
+.viewer-head, .controls, #lesson { padding: 21px 23px }
+#viewer h2 { gap: 9px }
+#viewer h2 svg { color: var(--accent); width: 21px; height: 21px }
+.badge { color: #555e76; background: #eef0f6; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 30px }
+.screen { margin: 0 16px; background: #10121c; border-radius: 10px; position: relative; text-align: center }
+canvas { width: 89%; display: block; margin: auto; aspect-ratio: 1 }
+.screen span { position: absolute; font: 11px Consolas, monospace; color: #b1b7cb; letter-spacing: 1px }
+.plane { top: 14px; left: 15px }
+.slice-number { bottom: 14px; right: 15px }
+.controls { font-weight: 550; font-size: 14px; padding-bottom: 17px }
+output, .toggle input { float: right; margin-left: auto }
+output { color: var(--accent); font-variant-numeric: tabular-nums }
+input[type=range] { width: 100%; margin: 13px 0 20px; accent-color: var(--accent); cursor: pointer; height: 6px }
+.toggle { gap: 8px }
+.swatch { width: 11px; height: 11px; background: #a48af5; border-radius: 3px }
+.toggle input { appearance: none; width: 36px; height: 21px; background: #a3aabb; border-radius: 15px; padding: 3px; cursor: pointer }
+.toggle input:checked { background: var(--accent) }
+.toggle input:before { content: ""; display: block; height: 15px; width: 15px; border-radius: 50%; background: white }
+.toggle input:checked:before { transform: translateX(15px) }
+.lab-link { border-top: 1px solid var(--line); color: var(--accent); justify-content: center; padding: 16px }
+#workspace.lab { grid-template-columns: 1.2fr 1fr }
+#lesson p { margin: 12px 0 20px; color: var(--muted) }
+#lesson h3 { font-size: 16px }
+#observation { background: #f2efff; padding: 15px; border-radius: 8px }
+footer { color: var(--muted); font-size: 13px; padding: 28px 0 }
+@media (max-width: 890px) {
+  .local { display: none }
+  .top, nav { justify-content: space-between; gap: 15px }
+  #workspace { gap: 18px; grid-template-columns: minmax(0, 1fr) 320px }
+}
+@media (max-width: 740px) {
+  .top { flex-direction: column; height: auto; padding-top: 14px }
+  nav { width: 100%; height: 44px; gap: 4px }
+  nav a { font-size: 13px; gap: 5px }
+  #workspace, #workspace.lab { grid-template-columns: minmax(0, 1fr) }
+  #viewer { position: static }
+  .intro { flex-direction: column; align-items: start; margin: 25px 0 20px }
+  article { padding: 14px }
+  .meta { gap: 7px; flex-wrap: wrap }
+  .intro p { font-size: 14px }
+  nav svg { display: none }
+  #types button { padding: 6px 12px }
+}

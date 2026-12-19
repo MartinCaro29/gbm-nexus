@@ -1,0 +1,19 @@
+# Private planning and local instructions
+AGENTS.md
+MARKET_VALIDATION.md
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite*
+*.log
+.vscode/
+.idea/
+data/
+*.nii*
+*.dcm
+*.ipynb
+*.h5
+*.pem
+kaggle.json

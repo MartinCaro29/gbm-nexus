@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GBM Nexus · Research workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#radar" aria-label="GBM Nexus home">
+        <svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3">
+          <ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(-45 20 20)"/>
+          <circle cx="20" cy="20" r="3" stroke="none" fill="currentColor"/>
+        </svg>
+        GBM <span>Nexus</span>
+      </a>
+      <nav>
+        <a href="#radar"><i data-icon="radar"></i>Research radar</a>
+        <a href="#imaging"><i data-icon="layers"></i>Imaging lab</a>
+        <a href="#saved"><i data-icon="bookmark"></i>Saved <span id="count">0</span></a>
+      </nav>
+      <small class="local">Local workspace</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 id="title">Research radar</h1>
+        <p id="subtitle">Explore glioblastoma papers and clinical trial records.</p>
+      </div>
+      <div class="actions">
+        <button id="examples" hidden>Show examples</button>
+        <button class="primary" id="refresh"><i data-icon="refresh"></i>Fetch latest</button>
+      </div>
+    </div>
+    <div id="workspace">
+      <section id="feed" aria-label="Research records">
+        <label class="search"><i data-icon="search"></i>
+          <input id="query" type="search" aria-label="Search displayed records" placeholder="Search by title, keyword or source ID…">
+        </label>
+        <div class="filters">
+          <div id="types">
+            <button aria-pressed="true">All</button>
+            <button aria-pressed="false">Papers</button>
+            <button aria-pressed="false">Trials</button>
+          </div>
+          <span id="total" aria-live="polite"></span>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="records"></div>
+      </section>
+      <section id="viewer" aria-label="Synthetic slice viewer">
+        <div class="viewer-head">
+          <h2><i data-icon="layers"></i>Slice viewer</h2>
+          <span class="badge">Synthetic</span>
+        </div>
+        <div class="screen">
+          <canvas id="scan" width="480" height="480" role="img" aria-label="Illustrative cross section"></canvas>
+          <span class="plane">AXIAL</span><span class="slice-number"></span>
+        </div>
+        <div class="controls">
+          <label for="slice">Slice <output id="index"></output></label>
+          <input type="range" id="slice" min="1" max="31" value="16">
+          <label class="toggle"><span class="swatch"></span>Reference mask<input type="checkbox" id="overlay" checked></label>
+        </div>
+        <a class="lab-link" href="#imaging">Open imaging lab <i data-icon="arrow"></i></a>
+      </section>
+      <section id="lesson" hidden>
+        <h2>Reading a slice</h2>
+        <p>A slice is one cross section through a volume. This illustration uses mathematical shapes and texture. It contains no patient images.</p>
+        <h3>1. Compare neighboring slices</h3>
+        <p>Move from slice 16 to slice 23. Watch how the highlighted area shrinks and disappears while you are still looking at the same volume.</p>
+        <h3>2. Toggle the mask</h3>
+        <p>A mask labels selected pixels. Here we calculate the purple outline from a known shape. There is no trained model involved.</p>
+        <h3>3. Check your observation</h3>
+        <p id="observation" aria-live="polite"></p>
+        <p>For model evaluation, keep all slices from one person in the same group. Very similar slices in training and testing can inflate a score.</p>
+        <button id="reset">Reset viewer</button>
+      </section>
+    </div>
+    <footer>GBM Nexus v0.1 · Educational research only · Scientific interpretations require expert review.</footer>
+  </main>
+  <template id="record">
+    <article>
+      <div class="meta"><span class="type"></span><span class="date"></span><button class="save"></button></div>
+      <h2><a target="_blank" rel="noopener noreferrer"></a></h2>
+      <p></p><div class="source"></div>
+    </article>
+  </template>
+</body>
+</html>
