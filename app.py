@@ -18,6 +18,7 @@ WEB = Path(__file__).parent / "web"
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/app.js": ("app.js", "text/javascript"), "/viewer.js": ("viewer.js", "text/javascript")}
 ASSETS["/learning.js"] = ("learning.js", "text/javascript")
+ASSETS["/briefing.mjs"] = ("briefing.mjs", "text/javascript")
 ADDRESS = ("127.0.0.1", 8765)
 ORIGIN = f"http://{ADDRESS[0]}:{ADDRESS[1]}"
 refresh_lock = Lock()
@@ -61,7 +62,12 @@ class Dashboard(BaseHTTPRequestHandler):
                 return self.send_error(404)
             self.respond(payload, "application/octet-stream", compressed=True)
         elif self.path == "/examples":
-            self.respond(json.dumps(research.EXAMPLES).encode(), "application/json")
+            # Supply the hand-written starter notes even when the local model is offline.
+            examples = [
+                dict(row, tutorial=dict(zip(summaries.FIELDS, summaries.TUTORIAL[row["id"]])))
+                for row in research.EXAMPLES
+            ]
+            self.respond(json.dumps(examples).encode(), "application/json")
         elif self.path in ASSETS:
             filename, media_type = ASSETS[self.path]
             self.respond((WEB / filename).read_bytes(), media_type)

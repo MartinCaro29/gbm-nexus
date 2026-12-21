@@ -43,6 +43,25 @@ h1 { font-size: clamp(30px, 3vw, 38px); letter-spacing: -1.4px; line-height: 1.2
 .intro p { color: var(--muted); margin-top: 6px }
 .primary { background: var(--accent); color: white; border-color: transparent; box-shadow: 0 3px 6px #452db21c }
 .primary:hover { background: #5235bd; color: white }
+#export:disabled { cursor: not-allowed }
+#briefing { width: min(600px, 94vw); max-height: 92dvh; padding: 0; color: inherit; border: 0; border-radius: 16px; box-shadow: 0 16px 64px #17113330 }
+#briefing::backdrop { background: #13193266 }
+#briefing form { --pad: clamp(16px, 4vw, 26px); padding: var(--pad) var(--pad) 0; font-size: 14px }
+#briefing h2 { font-size: 24px; margin-bottom: 4px }
+#briefing p { color: var(--muted); font-size: 13px }
+#briefing fieldset { margin: 16px 0; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 14px }
+#briefing legend { padding: 0 6px; font-weight: 700; font-size: 16px }
+#briefing label { display: block; font-weight: 600; margin: 9px 0 3px }
+#briefing label.checked { display: flex; align-items: center; gap: 6px; font-weight: 400; accent-color: var(--accent) }
+#briefing textarea, #briefing select { width: 100%; display: block; border: 1px solid #cdd2e0; padding: 7px 9px; border-radius: 7px; font: 400 14px/1.4 "Segoe UI", sans-serif; color: inherit }
+#briefing textarea { margin-top: 4px; resize: vertical; scroll-margin-bottom: 90px }
+#briefing input { scroll-margin-bottom: 90px }
+#briefing select { text-overflow: ellipsis }
+#briefing .registry-links { display: flex; gap: 0 16px; flex-wrap: wrap }
+#briefing a { width: fit-content; margin: 6px 0; font-size: 13px; color: var(--accent); text-decoration: underline }
+#briefing .actions { position: sticky; bottom: 0; background: white; border-top: 1px solid var(--line); padding: 14px var(--pad); margin: 12px calc(-1 * var(--pad)) 0; justify-content: flex-end; flex-wrap: wrap }
+#briefing button { padding: 9px 12px }
+#briefing #export-error { color: #a63131 }
 #workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr); gap: 30px; align-items: start }
 .search, article, #viewer, #lesson { background: white; border: 1px solid var(--line); box-shadow: 0 2px 4px #17113304; border-radius: 14px }
 .search { padding: 0 16px; gap: 11px; color: #71798e; border-radius: 10px }

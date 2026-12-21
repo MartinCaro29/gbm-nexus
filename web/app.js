@@ -1,5 +1,6 @@
 import { initViewer } from './viewer.js';
 import { addSummary, explainTerms, initHelp } from './learning.js';
+import { openBriefing } from './briefing.mjs';
 
 const $ = selector => document.querySelector(selector);
 const icons = {
@@ -8,6 +9,7 @@ const icons = {
   bookmark: 'M6 3h12v18l-6-4-6 4z',
   search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
   refresh: 'M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6 M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   external: 'M6 18 18 6M6 6h12v12',
   Paper: 'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h5',
@@ -76,7 +78,15 @@ function render() {
   $('#examples').hidden = !recent || page !== 'radar';
   const noun = reading || recent ? 'record' : 'example';
   $('#total').textContent = matches.length + ' ' + noun + (matches.length === 1 ? '' : 's');
-  $('#status').textContent = reading ? 'Saved locally in this browser. Open original links to check for updates.' : message;
+  const hasPair = rows.some(row => row.kind === 'Paper') && rows.some(row => row.kind === 'Trial');
+  $('#export').hidden = !reading;
+  $('#export').disabled = !hasPair;
+  $('#status').textContent = message;
+  if (reading) {
+    $('#status').textContent = hasPair
+      ? 'Choose one paper and one trial from all your bookmarks when you export.'
+      : 'Save at least one paper and one trial to export a briefing.';
+  }
   $('#records').replaceChildren(...matches.map(recordCard));
   if (!matches.length) {
     $('#records').textContent = reading && !rows.length
@@ -117,6 +127,7 @@ for (const button of document.querySelectorAll('#types button')) {
 }
 
 $('#query').oninput = render;
+$('#export').onclick = () => openBriefing(Object.values(saved), examples);
 $('#examples').onclick = () => {
   recent = null;
   message = '';

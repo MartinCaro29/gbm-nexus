@@ -36,6 +36,7 @@
         <button id="examples" hidden>Show examples</button>
         <button class="primary" id="refresh"><i data-icon="refresh"></i>Fetch latest</button>
       </div>
+      <button class="primary" id="export" hidden data-help="Choose one saved paper and one trial, then download a text file you can edit."><i data-icon="download"></i>Export briefing</button>
     </div>
     <div id="workspace">
       <section id="feed" aria-label="Research records">
@@ -111,6 +112,36 @@
     </div>
     <footer>GBM Nexus v0.2 · Educational research only · Scientific interpretations require expert review.</footer>
   </main>
+  <dialog id="briefing" aria-labelledby="briefing-title">
+    <form>
+      <h2 id="briefing-title">Export briefing</h2>
+      <p>Review the sources and edit the notes for this download. Examples include starter text.</p>
+      <fieldset>
+        <legend>Research paper</legend>
+        <select name="paper" aria-label="Saved paper"></select>
+        <a id="paper-link" target="_blank" rel="noopener noreferrer"></a>
+        <label>Key finding<textarea name="finding" rows="2" maxlength="500" placeholder="What did the authors report?"></textarea></label>
+        <label>Why it matters<textarea name="context" rows="2" maxlength="300" placeholder="Include any important limitation"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Clinical trial</legend>
+        <select name="trial" aria-label="Saved trial"></select>
+        <div class="registry-links">
+          <a id="trial-link" target="_blank" rel="noopener noreferrer"></a>
+          <a id="history-link" target="_blank" rel="noopener noreferrer">Record history</a>
+        </div>
+        <label>Registry note<textarea name="plan" rows="2" maxlength="500" placeholder="What does the study record describe?"></textarea></label>
+        <label>Why it matters<textarea name="relevance" rows="2" maxlength="300" placeholder="What should the team check?"></textarea></label>
+        <p>First observed · One version saved. Check the record history before describing a change.</p>
+      </fieldset>
+      <label class="checked"><input type="checkbox" name="verified"> I checked both original sources today</label>
+      <p id="export-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel-export">Cancel</button>
+        <button type="submit" class="primary"><i data-icon="download"></i>Download Markdown</button>
+      </div>
+    </form>
+  </dialog>
   <div id="tip" role="tooltip" hidden></div>
   <template id="record">
     <article>

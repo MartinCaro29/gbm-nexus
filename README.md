@@ -30,6 +30,9 @@ On Windows you can also use `py -3 app.py`. On macOS or Linux, use `python3 app.
 4. **Fetch latest** on Research radar requests up to 12 Europe PMC records with glioblastoma in the title and 12 ClinicalTrials.gov records matching the condition. Search and filters operate on the displayed collection. Select **Show examples** to return to the tutorial.
 5. **Info mode** explains the controls and underlined terms. Hover or use Tab to focus them. Press Escape to dismiss a tip. The browser remembers whether you want the tips.
 6. Expand **Paper summary** on the CheckMate example. Compare the finding against **Check selected source sentences**. Look for the main outcome, then ask whether the evidence supports a breakthrough. Compare this with **Trial overview**, which only describes plans.
+7. **Export a briefing.** Bookmark both CheckMate examples. Open **Saved → Export briefing**. Choose one paper and one trial from all saved sources, even if your current search hides one. Edit the starter notes or write your own for new records. Mark the source check only if you reviewed both originals today. Click **Download Markdown** and open the dated `.md` file in a text editor. Edits apply to this download only.
+
+The browser builds the file locally from saved snapshots. **First observed** means the app has one version of the trial. The record history link lets you compare earlier versions yourself. A registry posting date alone cannot establish what changed.
 
 ## What powers the explorer
 
@@ -59,6 +62,7 @@ Missing text, flagged publication notices and unusable model selections can prev
 | [web/viewer.js](web/viewer.js) | Turns a position in the 3D grid into a 2D picture and optional overlay. |
 | [summaries.py](summaries.py) | Checks source identity and converts a model's sentence choices into a structured reading aid. |
 | [web/learning.js](web/learning.js) | Adds hover explanations and collapsible summaries. |
+| [web/briefing.mjs](web/briefing.mjs) | `openBriefing` fills the form, `formatBriefing` writes the text and `download` saves it in the browser. |
 | [tests/test_research.py](tests/test_research.py) | Simulates source responses so you can check the logic offline. |
 | [tests/test_summaries.py](tests/test_summaries.py) | Checks what happens when evidence is missing, negative or selected from the wrong section. |
 | [tests/test_mri.py](tests/test_mri.py) | Uses small, invented 3D images to check the order of the slices and reject misplaced overlays. |
@@ -85,6 +89,8 @@ If Python cannot find NiBabel or NumPy, it skips the two MRI tests. After instal
 ```powershell
 & "$env:LOCALAPPDATA\GBMNexus\imaging-env\Scripts\python.exe" -m unittest discover -s tests -v
 ```
+
+Run the separate export checks with `node --test tests/briefing.test.mjs` if Node.js is installed.
 
 Researcher feedback, reproducible bug reports, accessible design improvements and tests are welcome. When suggesting a dataset, share its public landing page, citation, license and access requirements. Keep private or identifiable information, medical files, credentials and patient records out of issues and pull requests. Use synthetic examples for debugging.
 
