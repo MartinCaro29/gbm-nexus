@@ -23,7 +23,7 @@
         <a href="#imaging"><i data-icon="layers"></i>Imaging lab</a>
         <a href="#saved"><i data-icon="bookmark"></i>Saved <span id="count">0</span></a>
       </nav>
-      <small class="local">Local workspace</small>
+      <button id="info" aria-pressed="true" data-help="Keep Info mode on to see short explanations when you hover or use the Tab key. Press Escape to hide a tip.">ⓘ Info mode</button>
     </div>
   </header>
   <main class="wrap">
@@ -53,13 +53,24 @@
         <p id="status" role="status"></p>
         <div id="records"></div>
       </section>
-      <section id="viewer" aria-label="Synthetic slice viewer">
+      <section id="viewer" aria-label="MRI and synthetic slice viewer">
         <div class="viewer-head">
           <h2><i data-icon="layers"></i>Slice viewer</h2>
-          <span class="badge">Synthetic</span>
+          <select id="dataset" aria-label="Image source" data-help="Switch between a public MRI scan from the University of Pennsylvania and a computer-generated practice volume.">
+            <option value="real">UPenn-GBM</option><option value="demo">Synthetic</option>
+          </select>
         </div>
+        <div id="mri-options">
+          <select id="sequence" aria-label="MRI sequence">
+            <option value="0">FLAIR</option><option value="1">T1 + contrast</option>
+          </select>
+          <select id="plane" aria-label="Viewing plane">
+            <option value="2">Axial</option><option value="1">Coronal</option><option value="0">Sagittal</option>
+          </select>
+        </div>
+        <p id="image-status" role="status">Opening the local MRI…</p>
         <div class="screen">
-          <canvas id="scan" width="480" height="480" role="img" aria-label="Illustrative cross section"></canvas>
+          <canvas id="scan" width="480" height="480" role="img" tabindex="0" aria-label="Illustrative cross section"></canvas>
           <span class="plane">AXIAL</span><span class="slice-number"></span>
         </div>
         <div class="controls">
@@ -67,23 +78,40 @@
           <input type="range" id="slice" min="1" max="31" value="16">
           <label class="toggle"><span class="swatch"></span>Reference mask<input type="checkbox" id="overlay" checked></label>
         </div>
+        <div id="credits">UPenn-GBM · Case 00002_11 · Bakas et al.<br>
+          <a href="https://doi.org/10.7937/TCIA.709X-DN49" target="_blank" rel="noopener">TCIA dataset</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Scaled image, combined labels
+        </div>
         <a class="lab-link" href="#imaging">Open imaging lab <i data-icon="arrow"></i></a>
       </section>
       <section id="lesson" hidden>
-        <h2>Reading a slice</h2>
+        <div id="real-lesson">
+          <h2>Explore a real brain MRI</h2>
+          <p>One public scan from the UPenn-GBM collection. The dataset team aligned the images and removed tissue outside the brain.</p>
+          <h3>1. Compare two views of the same area</h3>
+          <p>Switch between FLAIR and T1 + contrast. These scans highlight different properties of the same tissue. Brightness alone cannot identify a tumor.</p>
+          <h3>2. Move through the brain</h3>
+          <p>Drag the slider or use the arrow keys. Axial looks across the head, coronal looks from the front and sagittal from the side. Each view opens at its largest marked slice.</p>
+          <h3>3. Check the reference mask</h3>
+          <p>The purple overlay combines the dataset’s manually corrected regions. This includes surrounding changes. It cannot tell you which individual cells are cancerous.</p>
+        </div>
+        <div id="demo-lesson" hidden>
+        <h2>Reading a synthetic slice</h2>
         <p>A slice is one cross section through a volume. This illustration uses mathematical shapes and texture. It contains no patient images.</p>
         <h3>1. Compare neighboring slices</h3>
         <p>Move from slice 16 to slice 23. Watch how the highlighted area shrinks and disappears while you are still looking at the same volume.</p>
         <h3>2. Toggle the mask</h3>
         <p>A mask labels selected pixels. Here we calculate the purple outline from a known shape. There is no trained model involved.</p>
         <h3>3. Check your observation</h3>
+        </div>
         <p id="observation" aria-live="polite"></p>
         <p>For model evaluation, keep all slices from one person in the same group. Very similar slices in training and testing can inflate a score.</p>
         <button id="reset">Reset viewer</button>
       </section>
     </div>
-    <footer>GBM Nexus v0.1 · Educational research only · Scientific interpretations require expert review.</footer>
+    <footer>GBM Nexus v0.2 · Educational research only · Scientific interpretations require expert review.</footer>
   </main>
+  <div id="tip" role="tooltip" hidden></div>
   <template id="record">
     <article>
       <div class="meta"><span class="type"></span><span class="date"></span><button class="save"></button></div>

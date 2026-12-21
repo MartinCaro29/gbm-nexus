@@ -20,8 +20,22 @@ nav { gap: 32px; height: 100%; color: var(--muted) }
 nav a { height: 100%; border-bottom: 3px solid transparent; padding-top: 3px }
 nav [aria-current] { color: var(--accent); border-color: var(--accent) }
 #count { padding: 1px 7px; border-radius: 6px; background: #efeff6; font-size: 12px }
-.local { margin-left: auto; color: var(--muted); font-size: 13px }
-.local:before { content: ""; display: inline-block; background: #23a47a; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; box-shadow: 0 0 0 4px #ebf8f3 }
+#info { margin-left: auto; padding: 8px 13px; white-space: nowrap }
+#info[aria-pressed=true] { color: #5133c9; background: #eeeaff; border-color: #dcd2ff }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: #1c2136; color: white; border-radius: 9px; font-size: 14px; max-width: min(310px, 90vw); padding: 11px 14px; box-shadow: 0 5px 20px #1c213625 }
+.explain .term { text-decoration: underline dotted #826be5 1.5px; text-underline-offset: 3px; cursor: help }
+select { background: #f8f8fc; border: 1px solid var(--line); border-radius: 8px; color: #323950; padding: 8px; font: 600 14px "Segoe UI", sans-serif; cursor: pointer }
+#mri-options { display: flex; gap: 8px; margin: 0 16px 12px }
+#mri-options select { flex: 1; min-width: 0 }
+#credits, #image-status { color: var(--muted); font-size: 12px; padding: 0 21px 14px }
+#credits a { display: inline; color: var(--accent); text-decoration: underline }
+.brief { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line) }
+.brief summary, .brief a { cursor: pointer; font-weight: 600; color: var(--accent) }
+.brief > div { margin-top: 12px; padding: 15px; background: #f7f7fd; border-radius: 10px; color: #353b53; line-height: 1.6 }
+.brief h3 { font-size: 14px; color: #24273c; margin-top: 12px }
+.brief p { margin: 4px 0 12px }
+.brief small { display: block; color: var(--muted); font-size: 12px }
+.brief a, .evidence { margin-top: 12px; font-size: 13px }
 .intro, .filters, .viewer-head { justify-content: space-between }
 .intro { margin: 37px 0 28px; gap: 15px }
 .actions { gap: 10px }
@@ -59,8 +73,8 @@ article a svg { vertical-align: middle; color: #7a8297; margin-left: 6px; width:
 #viewer h2 { gap: 9px }
 #viewer h2 svg { color: var(--accent); width: 21px; height: 21px }
 .badge { color: #555e76; background: #eef0f6; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 30px }
-.screen { margin: 0 16px; background: #10121c; border-radius: 10px; position: relative; text-align: center }
-canvas { width: 89%; display: block; margin: auto; aspect-ratio: 1 }
+.screen { margin: 0 16px; background: black; border-radius: 10px; position: relative; display: grid; align-items: center; aspect-ratio: 1; overflow: hidden }
+canvas { width: 100%; height: auto; display: block; margin: auto }
 .screen span { position: absolute; font: 11px Consolas, monospace; color: #b1b7cb; letter-spacing: 1px }
 .plane { top: 14px; left: 15px }
 .slice-number { bottom: 14px; right: 15px }
@@ -81,12 +95,15 @@ input[type=range] { width: 100%; margin: 13px 0 20px; accent-color: var(--accent
 #observation { background: #f2efff; padding: 15px; border-radius: 8px }
 footer { color: var(--muted); font-size: 13px; padding: 28px 0 }
 @media (max-width: 890px) {
-  .local { display: none }
   .top, nav { justify-content: space-between; gap: 15px }
   #workspace { gap: 18px; grid-template-columns: minmax(0, 1fr) 320px }
 }
 @media (max-width: 740px) {
-  .top { flex-direction: column; height: auto; padding-top: 14px }
+  .top { flex-wrap: wrap; height: auto; padding-top: 14px }
+  .brand { font-size: 20px }
+  #info { font-size: 13px; margin: 0; padding: 7px 9px }
+  nav { order: 3 }
+  .viewer-head { flex-wrap: wrap; gap: 8px; padding: 16px }
   nav { width: 100%; height: 44px; gap: 4px }
   nav a { font-size: 13px; gap: 5px }
   #workspace, #workspace.lab { grid-template-columns: minmax(0, 1fr) }

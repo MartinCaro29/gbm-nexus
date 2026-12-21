@@ -1,4 +1,5 @@
 import { initViewer } from './viewer.js';
+import { addSummary, explainTerms, initHelp } from './learning.js';
 
 const $ = selector => document.querySelector(selector);
 const icons = {
@@ -25,6 +26,7 @@ function icon(name) {
 
 document.querySelectorAll('[data-icon]').forEach(node => node.replaceWith(icon(node.dataset.icon)));
 initViewer();
+initHelp();
 
 let saved = JSON.parse(localStorage.getItem('gbm.readingList') || '{}');
 let examples = [];
@@ -42,8 +44,9 @@ function recordCard(row) {
   item.querySelector('.date').textContent = row.date ? dateLabel + row.date : '';
   const link = item.querySelector('a');
   link.href = row.url;
-  link.append(row.title, icon('external'));
-  item.querySelector('p').textContent = row.note;
+  explainTerms(link, row.title);
+  link.append(icon('external'));
+  if (row.note) explainTerms(item.querySelector('p'), row.note);
   const identifier = row.kind === 'Trial' ? 'ClinicalTrials.gov · ' : 'Europe PMC · PMID ';
   const processed = row.processed ? ' · Processed ' + row.processed.slice(0, 10) : '';
   item.querySelector('.source').textContent = identifier + row.id + processed;
@@ -57,6 +60,7 @@ function recordCard(row) {
     localStorage.setItem('gbm.readingList', JSON.stringify(saved));
     render();
   };
+  addSummary(item, row);
   return item;
 }
 
@@ -94,7 +98,7 @@ function navigate() {
   $('#subtitle').textContent = {
     radar: 'Explore glioblastoma papers and clinical trial records.',
     saved: 'Your reading list on this device.',
-    imaging: 'Explore a synthetic volume one cross section at a time.'
+    imaging: 'Compare MRI sequences and explore a 3D volume one slice at a time.'
   }[page];
   document.querySelectorAll('nav a').forEach(a => {
     if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
